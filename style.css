@@ -1,0 +1,268 @@
+/* Import Google Fonts - You can choose other fonts from fonts.google.com */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@600;700&display=swap');
+
+/* CSS Variables for a consistent color palette */
+:root {
+    /* Primary Colors */
+    --primary-blue: #007bff; /* A standard vibrant blue */
+    --darker-blue: #0056b3; /* A slightly darker shade for accents */
+
+    /* Grayscale Palette */
+    --text-dark: #343a40; /* Dark text for main content */
+    --text-light: #495057; /* Slightly lighter text for secondary info/links */
+    --border-light: #e9ecef; /* Light gray for subtle borders */
+    --background-light: #f8f9fa; /* Very light gray for subtle backgrounds */
+    --background-medium: #e9ecef; /* Medium gray for hover states */
+    --white: #ffffff; /* Pure white */
+
+    /* Background Gradient */
+    --body-gradient-start: #eef7fa; /* Very light blue */
+    --body-gradient-end: #d6eaf8; /* Slightly darker light blue */
+
+    /* Specific Component Backgrounds */
+    --nav-background: rgba(255, 255, 255, 0.98); /* Almost opaque white for nav */
+    --main-content-background: rgba(255, 255, 255, 0.95); /* Almost opaque white for content */
+
+    /* Code Block Colors */
+    --code-block-bg: #2d2d2d; /* Dark background for code blocks (similar to VS Code dark themes) */
+    --code-text-color: #abb2bf; /* Light gray text for code */
+    --inline-code-bg: #e6e6e6; /* Light gray for inline code */
+    --inline-code-text: #c7254e; /* Distinct red for inline code */
+
+    /* Box Shadows */
+    --shadow-light: 0 2px 5px rgba(0,0,0,0.05);
+    --shadow-medium: 0 4px 15px rgba(0,0,0,0.1);
+    --shadow-strong: 2px 0 5px rgba(0,0,0,0.08);
+}
+
+
+/* General Resets and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+body {
+    font-family: 'Roboto', sans-serif; /* Applied through Google Fonts */
+    line-height: 1.6;
+    color: var(--text-dark); /* Using CSS variable */
+    background: linear-gradient(to bottom right, var(--body-gradient-start), var(--body-gradient-end)); /* Using CSS variables for gradient */
+    display: flex; /* Use flexbox for main layout (nav and content) */
+    min-height: 100vh; /* Ensure body takes full viewport height for gradient */
+    flex-direction: row; /* Default desktop layout: nav and main side-by-side */
+    overflow-x: hidden; /* Prevent horizontal scrollbar issues */
+}
+
+/* Navigation Bar (#navbar) */
+#navbar {
+    min-width: 280px; /* Fixed width for the sidebar on desktop */
+    max-width: 280px;
+    height: 100vh; /* Make it full height of the viewport */
+    position: sticky; /* Make it sticky */
+    top: 0;
+    left: 0;
+    border-right: 1px solid var(--border-light); /* Using CSS variable */
+    background-color: var(--nav-background); /* Using CSS variable */
+    padding: 20px 0;
+    overflow-y: auto; /* Enable scrolling for long nav lists */
+    flex-shrink: 0; /* Prevent navbar from shrinking */
+    box-shadow: var(--shadow-strong); /* Using CSS variable */
+    z-index: 100; /* Ensure navbar is above other content if scrolling */
+}
+
+#navbar header {
+    font-family: 'Montserrat', sans-serif; /* Applied through Google Fonts */
+    font-size: 1.8em;
+    font-weight: 700; /* Matching font weight for Montserrat */
+    color: var(--primary-blue); /* Using CSS variable */
+    text-align: center;
+    padding: 20px 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-light); /* Using CSS variable */
+}
+
+#navbar ul {
+    list-style: none;
+    padding: 0;
+}
+
+#navbar li {
+    position: relative;
+}
+
+#navbar .nav-link {
+    display: block; /* Make the whole area clickable */
+    padding: 12px 25px;
+    color: var(--text-light); /* Using CSS variable */
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-bottom: 1px solid var(--background-light); /* Using CSS variable */
+}
+
+#navbar .nav-link:hover {
+    background-color: var(--background-medium); /* Using CSS variable */
+    color: var(--primary-blue); /* Using CSS variable */
+}
+
+/* Main Content Area (#main-doc) */
+#main-doc {
+    flex-grow: 1; /* Allow main content to take remaining space */
+    padding: 30px 40px;
+    background-color: var(--main-content-background); /* Using CSS variable */
+    border-radius: 8px; /* Rounded corners for the content area */
+    margin: 20px; /* Margin to show body background around content */
+    box-shadow: var(--shadow-medium); /* Using CSS variable */
+    overflow-y: auto; /* Enable scrolling for the main content */
+    z-index: 1; /* Ensure content is below sticky navbar if needed */
+}
+
+/* Section Headers */
+.main-section header {
+    font-family: 'Montserrat', sans-serif; /* Applied through Google Fonts */
+    font-size: 2.2em;
+    font-weight: 700; /* Matching font weight for Montserrat */
+    color: var(--primary-blue); /* Using CSS variable */
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--border-light); /* Using CSS variable */
+    padding-bottom: 10px;
+}
+
+/* Paragraphs */
+.main-section p {
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+/* Lists */
+.main-section ul,
+.main-section ol {
+    margin-bottom: 20px;
+    padding-left: 30px;
+}
+
+.main-section ul li,
+.main-section ol li {
+    margin-bottom: 8px;
+}
+
+.main-section strong {
+    color: var(--darker-blue); /* Using CSS variable */
+}
+
+/* Code Blocks */
+code {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    background-color: var(--inline-code-bg); /* Using CSS variable */
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    color: var(--inline-code-text); /* Using CSS variable */
+}
+
+pre {
+    background-color: var(--code-block-bg); /* Using CSS variable */
+    color: var(--code-text-color); /* Using CSS variable */
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto; /* Allow horizontal scrolling for long lines */
+    margin: 20px 0;
+}
+
+pre code {
+    background-color: transparent; /* No background for code inside pre */
+    color: inherit; /* Inherit color from pre */
+    padding: 0;
+    border-radius: 0;
+    font-size: 1em; /* Normal font size for code block */
+    display: block; /* Ensures code block takes full width */
+    white-space: pre-wrap; /* Preserve whitespace and wrap lines */
+    word-wrap: break-word; /* Break words if necessary */
+}
+
+
+/* --- RESPONSIVE DESIGN --- */
+
+/* For screens smaller than 800px (e.g., tablets, larger phones) */
+@media (max-width: 800px) {
+    body {
+        flex-direction: column; /* Stack nav and main content vertically */
+    }
+
+    #navbar {
+        position: relative; /* No longer sticky on small screens */
+        height: auto; /* Height adapts to content */
+        min-width: 100%; /* Full width */
+        max-width: 100%;
+        border-right: none; /* Remove right border */
+        border-bottom: 1px solid var(--border-light); /* Add a bottom border */
+        box-shadow: var(--shadow-light); /* Subtle shadow for mobile nav */
+        background-color: var(--white); /* Solid white background for nav on mobile */
+        padding: 0; /* Adjust padding for mobile nav */
+        overflow-y: hidden; /* Control scrolling with max-height on mobile */
+    }
+
+    #navbar header {
+        text-align: left; /* Align header to left */
+        padding: 15px 20px; /* Adjust padding */
+        border-bottom: none; /* Remove bottom border for better toggle effect */
+        cursor: pointer; /* Indicate it's clickable for mobile menu toggle */
+        display: flex; /* For alignment with potential toggle icon */
+        justify-content: space-between; /* Space out header and potential icon */
+        align-items: center;
+    }
+
+    #navbar ul {
+        display: block; /* Keep display block for max-height transition to work */
+        max-height: 0; /* Collapsed state by default on small screens */
+        overflow: hidden; /* Hide overflow */
+        transition: max-height 0.3s ease-out; /* Smooth transition when toggling */
+        padding-bottom: 10px; /* Space below links */
+    }
+
+    #navbar ul.active { /* Class added by JavaScript to expand menu */
+        max-height: 500px; /* Large enough value to show all links when open */
+    }
+
+    #navbar .nav-link {
+        text-align: left;
+        padding: 10px 40px; /* Indent links slightly */
+    }
+
+    #main-doc {
+        padding: 20px; /* Reduced padding on small screens */
+        margin: 15px; /* Adjust margin for mobile to keep rounded corners visible */
+        width: calc(100% - 30px); /* 100% minus left/right margins (15px * 2) */
+    }
+
+    .main-section header {
+        font-size: 1.8em; /* Smaller headers on mobile */
+        margin-bottom: 20px;
+    }
+}
+
+/* For very small screens (e.g., narrow phones) */
+@media (max-width: 500px) {
+    #main-doc {
+        padding: 15px;
+        margin: 10px; /* Even smaller margin for very small screens */
+        width: calc(100% - 20px); /* Adjust width based on new margin (10px * 2) */
+    }
+
+    .main-section header {
+        font-size: 1.5em;
+    }
+
+    #navbar header {
+        font-size: 1.5em;
+        padding: 12px 15px; /* Slightly smaller padding for header */
+    }
+
+    #navbar .nav-link {
+        padding: 10px 25px; /* Adjust link padding */
+    }
+}
